@@ -1,0 +1,14 @@
+木魚錄音 © George Papargyris
+作品名為 Mokugyo drum sounds，原始錄音與授權標示見
+https://freesound.org/people/George_Papargyris/sounds/837177/
+
+本錄音依 Creative Commons Attribution 4.0 International（CC BY 4.0）使用
+https://creativecommons.org/licenses/by/4.0/
+
+本網站取用 aerialist/ptt-chat 從公開預覽剪出的第一聲木魚。
+該版本已裁切、轉為單聲道、調整音量並加入淡入淡出。
+本網站再降低 4 dB，轉為 22.05 kHz、64 kbps 的單聲道 MP3。
+
+單擊 WAV 與處理紀錄
+https://github.com/aerialist/ptt-chat/blob/0ba7c91b79c1ccab56096d138ba6cb059519fc2d/assets/mokugyo-strike.wav
+https://github.com/aerialist/ptt-chat/blob/0ba7c91b79c1ccab56096d138ba6cb059519fc2d/assets/ATTRIBUTION.md
