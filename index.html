@@ -61,25 +61,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .bubble.mine{margin-left:auto;background:linear-gradient(125deg,#8e69d3,#6242b1);color:#fff;border-radius:16px 16px 5px 16px}
 .time{font-size:11px;opacity:.65;margin-top:6px;text-align:right}.sendrow{display:flex;gap:9px;margin-top:14px}.sendrow input{flex:1;min-width:0}.sendrow button{border:0;border-radius:12px;background:#7050bb;color:white;padding:0 18px;font-weight:700;cursor:pointer}
 .ended{margin-top:15px;padding:20px;background:#f7f3fc;border-radius:15px;text-align:center}.ended p{font-weight:750;margin:0 0 7px}
-#chatActions{justify-content:flex-end;border-top:1px solid #f0edf6;padding-top:12px;margin-top:13px}#chatActions button{padding:8px 12px;font-size:12px;background:#fff2f3;color:#a34155;border:1px solid #f2d6dc}
+#chatActions{justify-content:space-between;border-top:1px solid #f0edf6;padding-top:12px;margin-top:13px}#chatActions button{padding:8px 12px;font-size:12px;background:#fff2f3;color:#a34155;border:1px solid #f2d6dc}
 #endedPanel .actions button{font-size:13px}
 #passwordSettings{margin-top:22px}#passwordSettings .pwhelp{margin:6px 0 0}#passwordSettings input{display:block}
 footer{text-align:center;color:#a39caf;padding:12px 22px 35px;font-size:12px;line-height:1.8}
 @media(max-width:620px){header{padding:9px 18px 0}.shell{margin:0 auto 16px;padding:0}.panel{margin:-4px 12px 0;padding:22px 17px 25px}.options{gap:7px}.options button{min-height:72px;font-size:14px}#chatPage{margin:0 12px;padding:18px 14px}.messages{height:55vh;min-height:280px}.chathead h2{font-size:19px}.sendrow button{padding:0 14px}}
 .muyu-entry{margin-right:auto;min-height:36px;padding:4px 10px;border:1px solid #e6ddf2;border-radius:12px;background:#fff;color:#695588;font:inherit;font-size:14px;cursor:pointer}
-/* 功德木魚：首頁與約定密碼對齊；聊天中仍保留入口 */
+/* 功德木魚：首頁與約定密碼對齊；聊天室下方保留入口 */
 .muyu-home-button{width:100%;min-height:54px;border:1px solid #dcd7e7;border-radius:13px;background:linear-gradient(115deg,#faf8ff,#f0eafa);color:#6546a4;font:inherit;font-size:17px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 9px rgba(94,68,147,.07)}
 .muyu-home-button:hover{background:#ece5fa;border-color:#bca7e2}
 .muyu-home-button:focus-visible{outline:3px solid #a78bdb;outline-offset:2px}
 .muyu-home-button svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #homeMuyuRow{margin-top:18px}
-/* 首頁使用較大的功德木魚入口；配對中和聊天室使用原本頂部入口 */
-body:has(#settingsPanel:not(.hidden)) #openMuyu{visibility:hidden}
+/* 首頁使用較大的功德木魚入口；聊天頁底部左側為木魚按鈕 */
+
 #muyuDialog{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#f7f5fc}
 #muyuDialog iframe{display:block;width:100%;height:100%;border:0}
 html:has(#muyuDialog[open]){overflow:hidden}
 </style></head><body>
-<header><button type="button" class="muyu-entry" id="openMuyu" aria-haspopup="dialog">敲木魚</button><span class="onlineMini" id="onlineMini">在線統計載入中…</span></header>
+<header><span class="onlineMini" id="onlineMini">在線統計載入中…</span></header>
 <dialog id="muyuDialog" aria-label="敲木魚"></dialog>
 <main class="shell"><section class="hero"><svg class="mountains" viewBox="0 0 740 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8e0f6" d="M0 115 Q85 90 170 120 T330 104 Q415 48 483 89 Q570 130 648 85 Q695 65 740 91 L740 160 L0 160Z"/><path fill="#dcd2f0" d="M0 134 Q110 104 193 133 Q300 153 391 98 Q458 63 511 100 Q613 144 740 103 L740 160 L0 160Z"/><path fill="#cec0e8" opacity=".58" d="M0 151 Q120 128 205 147 Q325 172 447 123 Q536 92 611 135 Q680 152 740 126 L740 160 L0 160Z"/></svg><div class="brand"><div class="logo"><svg viewBox="0 0 64 64" width="59" height="59"><path d="M8 27C8 13 20 5 34 5s26 8 26 22-12 23-26 23c-4 0-8-.5-11-2L11 56l3-15C10 37 8 32 8 27Z" fill="#7150bb"/><circle cx="25" cy="28" r="4" fill="#fff"/><circle cx="43" cy="28" r="4" fill="#fff"/></svg></div><div><h1>匿名聊聊</h1><p>輕鬆配對・自由聊天</p></div></div></section>
 <section id="setupPage"><div id="settingsPanel" class="panel">
@@ -92,7 +92,7 @@ html:has(#muyuDialog[open]){overflow:hidden}
 <button class="primary full" id="startButton" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4L22 2ZM11 13l11-11"/></svg><span>正在連線…</span></button>
 </div><div id="waitingPanel" class="panel hidden"><div class="heading"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M17 4a3.2 3.2 0 0 1 0 6.4M17 14c2.5 0 4 2 4.5 5"/></svg><h2>正在尋找聊天對象</h2></div><div class="status"><div class="spinner"></div><span id="waitingText">正在為你尋找合適的聊天對象，請稍候…</span></div><div class="actions"><button class="danger" id="cancelButton">取消配對</button></div></div></section>
 <section id="chatPage" class="hidden"><div class="chathead"><div><h2 id="partnerName">匿名聊天室</h2><div class="muted" id="partnerInfo">已配對</div></div><div style="display:flex;align-items:center;gap:8px"><button id="soundToggle" class="soundToggle" type="button" aria-pressed="true">🔔 音效開</button><div class="menuWrap"><button class="menuButton" id="menuButton" aria-label="更多選項">！</button><div class="menu" id="menu"><button id="reportButton">檢舉</button><button id="blockButton">封鎖</button></div></div></div></div>
-<div class="messages" id="messages"></div><div id="sendArea"><div class="sendrow"><input id="messageInput" maxlength="2000" placeholder="輸入訊息…"><button id="sendButton">傳送</button></div></div><div id="endedPanel" class="ended hidden"><p>對方已離開聊天室</p><div class="muted">聊天已結束，你可以離開聊天室。</div><div class="actions"><button class="secondary" id="endedLeaveButton">離開聊天室</button></div></div><div id="chatActions" class="actions"><button class="secondary" id="leaveButton">離開聊天室</button></div></section></main>
+<div class="messages" id="messages"></div><div id="sendArea"><div class="sendrow"><input id="messageInput" maxlength="2000" placeholder="輸入訊息…"><button id="sendButton">傳送</button></div></div><div id="endedPanel" class="ended hidden"><p>對方已離開聊天室</p><div class="muted">聊天已結束，你可以離開聊天室。</div><div class="actions"><button class="secondary" id="endedLeaveButton">離開聊天室</button></div></div><div id="chatActions" class="actions"><button type="button" class="secondary" id="openMuyu" aria-haspopup="dialog">敲敲木魚</button><button class="secondary" id="leaveButton">離開聊天室</button></div></section></main>
 <footer>匿名聊天，輕鬆認識新朋友<br>匿名聊聊是一個免費的隨機聊天與匿名交友平台。設定暱稱和聊天偏好後，即可開始尋找聊天對象。</footer>
 <script>
 const SUPABASE_URL="https://rxeolvxuvhysvgwvnkmu.supabase.co";
