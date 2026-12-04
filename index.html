@@ -33,9 +33,7 @@
 <meta name="twitter:description" content="匿名聊聊提供免費匿名聊天與隨機配對交友服務。無須繁瑣註冊，選擇聊天偏好，即可開始尋找聊天對象，輕鬆認識新朋友。">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-
 :root{--purple:#6546b5;--ink:#25213b;--line:#e4deed}*{box-sizing:border-box}body{margin:0;background:#faf9fd;color:var(--ink);font-family:system-ui,-apple-system,'Microsoft JhengHei',sans-serif}.shell{max-width:740px;margin:32px auto 60px;padding:0 18px}.hero{height:158px;position:relative;overflow:hidden;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#fcfbff 0%,#f1edfa 100%)}.brand{position:absolute;z-index:2;top:35px;left:40px;display:flex;gap:15px;align-items:center}.logo{width:59px;height:59px;display:grid;place-items:center}.brand h1{font-size:29px;margin:0 0 4px;font-weight:800;letter-spacing:.05em}.brand p{margin:0;color:#736e82;font-size:15px;font-weight:550;letter-spacing:.09em}.mountains{position:absolute;inset:0;width:100%;height:100%;opacity:.9}.panel{position:relative;margin:-2px 16px 0;background:rgba(255,255,255,.96);border:1px solid #f0edf6;border-radius:23px;padding:27px 30px 30px;box-shadow:0 13px 36px rgba(66,46,117,.08)}.heading{display:flex;align-items:center;gap:14px;margin-bottom:21px}.heading h2{font-size:25px;margin:0;font-weight:800}.ico{width:27px;height:27px;flex-shrink:0;stroke:#30284f;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.formrow{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:15px;margin:16px 0}.fieldlabel{display:flex;align-items:center;gap:13px;font-size:16px;font-weight:750;white-space:nowrap}.fieldlabel .ico{width:25px;height:25px}input{width:100%;height:48px;border:1px solid #dcd7e7;border-radius:13px;padding:0 16px;font:inherit;font-size:15px;outline:none;background:#fff}input:focus{border-color:#8c72ce;box-shadow:0 0 0 3px #e9e0ff}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.choice{min-height:74px;border:1px solid #dcd7e7;border-radius:14px;background:white;color:#352e4d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.choice svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.choice.active{background:#f0eafd;border:2px solid #7654c5;color:#5c3ca9;box-shadow:0 2px 8px #7c59b522}.pwrow{margin-top:22px}.pwhelp{font-size:12px;line-height:1.6;color:#827d8e;margin:6px 0 0}.start{width:100%;border:0;border-radius:14px;margin-top:24px;background:linear-gradient(115deg,#926ad7,#5032a6);color:white;height:57px;font-size:18px;font-weight:750;letter-spacing:.08em;box-shadow:0 7px 18px #7150c32e;cursor:pointer}.start svg{width:23px;height:23px;vertical-align:-5px;margin-right:9px}.note{text-align:center;color:#9993a7;font-size:12px;margin-top:20px}.preview{background:#f2eefe;color:#674e9e;text-align:center;padding:10px;font-size:12px;font-weight:650}@media(max-width:620px){.shell{margin:0 auto 30px;padding:0 0 20px}.hero{border-radius:0;height:156px}.brand{left:23px;top:32px;gap:11px}.brand h1{font-size:25px}.brand p{font-size:13px}.panel{margin:-4px 12px 0;padding:22px 17px 25px;border-radius:21px}.heading h2{font-size:22px}.formrow{grid-template-columns:1fr;gap:9px;margin:17px 0}.fieldlabel{font-size:15px}.choice{min-height:72px}.pwrow{margin-top:19px}}
-
 /* Live site refinements: original functionality and element IDs preserved */
 header{max-width:740px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:flex-end;align-items:center;min-height:28px}
 .onlineMini{font-size:12px;color:#777187}.onlineMini::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#31b87c;margin-right:7px}
@@ -68,9 +66,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #passwordSettings{margin-top:22px}#passwordSettings .pwhelp{margin:6px 0 0}#passwordSettings input{display:block}
 footer{text-align:center;color:#a39caf;padding:12px 22px 35px;font-size:12px;line-height:1.8}
 @media(max-width:620px){header{padding:9px 18px 0}.shell{margin:0 auto 16px;padding:0}.panel{margin:-4px 12px 0;padding:22px 17px 25px}.options{gap:7px}.options button{min-height:72px;font-size:14px}#chatPage{margin:0 12px;padding:18px 14px}.messages{height:55vh;min-height:280px}.chathead h2{font-size:19px}.sendrow button{padding:0 14px}}
-
+.muyu-entry{margin-right:auto;min-height:36px;padding:4px 10px;border:1px solid #e6ddf2;border-radius:12px;background:#fff;color:#695588;font:inherit;font-size:14px;cursor:pointer}
+#muyuDialog{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#f7f5fc}
+#muyuDialog iframe{display:block;width:100%;height:100%;border:0}
+html:has(#muyuDialog[open]){overflow:hidden}
 </style></head><body>
-<header><span class="onlineMini" id="onlineMini">在線統計載入中…</span></header>
+<header><button type="button" class="muyu-entry" id="openMuyu" aria-haspopup="dialog">敲木魚</button><span class="onlineMini" id="onlineMini">在線統計載入中…</span></header>
+<dialog id="muyuDialog" aria-label="敲木魚"></dialog>
 <main class="shell"><section class="hero"><svg class="mountains" viewBox="0 0 740 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8e0f6" d="M0 115 Q85 90 170 120 T330 104 Q415 48 483 89 Q570 130 648 85 Q695 65 740 91 L740 160 L0 160Z"/><path fill="#dcd2f0" d="M0 134 Q110 104 193 133 Q300 153 391 98 Q458 63 511 100 Q613 144 740 103 L740 160 L0 160Z"/><path fill="#cec0e8" opacity=".58" d="M0 151 Q120 128 205 147 Q325 172 447 123 Q536 92 611 135 Q680 152 740 126 L740 160 L0 160Z"/></svg><div class="brand"><div class="logo"><svg viewBox="0 0 64 64" width="59" height="59"><path d="M8 27C8 13 20 5 34 5s26 8 26 22-12 23-26 23c-4 0-8-.5-11-2L11 56l3-15C10 37 8 32 8 27Z" fill="#7150bb"/><circle cx="25" cy="28" r="4" fill="#fff"/><circle cx="43" cy="28" r="4" fill="#fff"/></svg></div><div><h1>匿名聊聊</h1><p>輕鬆配對・自由聊天</p></div></div></section>
 <section id="setupPage"><div id="settingsPanel" class="panel">
 <div class="heading"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M17 4a3.2 3.2 0 0 1 0 6.4M17 14c2.5 0 4 2 4.5 5"/></svg><h2>開始聊天</h2></div>
@@ -86,12 +88,13 @@ footer{text-align:center;color:#a39caf;padding:12px 22px 35px;font-size:12px;lin
 <script>
 const SUPABASE_URL="https://rxeolvxuvhysvgwvnkmu.supabase.co";
 const SUPABASE_KEY="sb_publishable_JC0K_2qN8_GMv9qXFjxohQ_WGWwlPTM";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let chatMode="random", onlineTimer=null, pwPollTimer=null, pwLastId=0, pwBusy=false;
 let user=null,gender="",seeking="any",roomId=null,partnerId=null,searching=false,queueMayExist=false,roomEnded=false,matchRunId=0,pollTimer=null,roomStatusTimer=null,messageChannel=null,roomChannel=null,displayedMessageIds=new Set();
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 // 使用者首次點擊網站時解鎖音效；瀏覽器可能限制背景分頁播放。
-let soundEnabled=localStorage.getItem('anonymous-chat-sound')!=='off';
+let soundEnabled=true;
+try { soundEnabled=localStorage.getItem('anonymous-chat-sound')!=='off'; } catch {}
 let audioContext=null;
 function updateSoundToggle(){const b=$('soundToggle');b.textContent=soundEnabled?'🔔 音效開':'🔕 音效關';b.setAttribute('aria-pressed',String(soundEnabled))}
 function unlockSound(){if(!soundEnabled)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;if(!audioContext)audioContext=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{})}catch(e){console.warn('音效無法啟用',e)}}
@@ -116,7 +119,7 @@ function playMatchedSound(){
 updateSoundToggle();
 document.addEventListener('pointerdown',unlockSound,{passive:true});
 document.addEventListener('keydown',unlockSound);
-$('soundToggle').onclick=()=>{soundEnabled=!soundEnabled;localStorage.setItem('anonymous-chat-sound',soundEnabled?'on':'off');updateSoundToggle();if(soundEnabled){unlockSound();playIncomingSound()}};
+$('soundToggle').onclick=()=>{soundEnabled=!soundEnabled;try{localStorage.setItem('anonymous-chat-sound',soundEnabled?'on':'off')}catch{}updateSoundToggle();if(soundEnabled){unlockSound();playIncomingSound()}};
 function choose(id,callback){$(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");callback(b.dataset.value)}))}
 choose("gender",v=>gender=v);choose("seeking",v=>seeking=v);
 function showSetup(){clearTimers();removeSubscriptions();$("setupPage").classList.remove("hidden");$("settingsPanel").classList.remove("hidden");$("waitingPanel").classList.add("hidden");$("chatPage").classList.add("hidden")}
@@ -130,13 +133,45 @@ async function initialize(){try{const {data,error}=await db.auth.getSession();if
 async function saveProfile(){const nickname=$("nickname").value.trim();if(!nickname)throw new Error("請輸入暱稱");if(!gender)throw new Error("請選擇你的性別");const {error}=await db.from("profiles").upsert({id:user.id,nickname,gender,seeking},{onConflict:"id"});if(error)throw error}
 async function getPartner(){// 此 RPC 是無參數函式，勿傳入 room_id
  const {data,error}=await db.rpc("get_match_nickname");if(error)throw error;if(!data||data.status!=="matched")throw new Error("目前無法取得聊天室資料："+(data?.status||"unknown"));roomId=data.room_id;partnerId=data.partner_id;$("partnerName").textContent=data.nickname||"匿名使用者";const g={male:"男生",female:"女生",other:"其他"};$("partnerInfo").textContent=g[data.gender]||""}
-function renderMessage(m){if(displayedMessageIds.has(String(m.id)))return;displayedMessageIds.add(String(m.id));const d=document.createElement("div");d.className="bubble"+(m.sender_id===user.id?" mine":"");const c=document.createElement("div");c.textContent=m.content;const t=document.createElement("div");t.className="time";t.textContent=new Date(m.created_at).toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});d.append(c,t);$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight}
-async function loadMessages(){const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("room_id",roomId).order("created_at",{ascending:true});if(error)throw error;$("messages").innerHTML="";displayedMessageIds.clear();(data||[]).forEach(renderMessage)}
+function renderMessage(m) {
+  const id = String(m.id);
+  if (displayedMessageIds.has(id)) return;
+  displayedMessageIds.add(id);
+  const bubble = document.createElement('div');
+  bubble.dataset.messageId = id;
+  bubble.dataset.createdAt = m.created_at;
+  bubble.className = 'bubble' + (m.sender_id === user.id ? ' mine' : '');
+  const content = document.createElement('div');
+  content.textContent = m.content;
+  const time = document.createElement('div');
+  time.className = 'time';
+  time.textContent = new Date(m.created_at).toLocaleTimeString('zh-TW', {hour:'2-digit', minute:'2-digit'});
+  bubble.append(content, time);
+  const list = $('messages');
+  let previous = list.lastElementChild;
+  while (previous) {
+    const elapsed = chatMode === 'password' ? 0 : Date.parse(m.created_at) - Date.parse(previous.dataset.createdAt);
+    if (elapsed > 0 || (!elapsed && id.localeCompare(previous.dataset.messageId, 'en', {numeric:true}) >= 0)) break;
+    previous = previous.previousElementSibling;
+  }
+  list.insertBefore(bubble, previous ? previous.nextSibling : list.firstChild);
+  list.scrollTop = list.scrollHeight;
+}
+async function loadMessages(id){const {data,error}=await db.from("messages").select("id,sender_id,content,created_at").eq("room_id",id).order("created_at",{ascending:true});if(error)throw error;if(roomId===id&&chatMode==="random")(data||[]).forEach(renderMessage)}
 function subscribeMessages(){messageChannel=db.channel("messages-"+roomId).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"room_id=eq."+roomId},p=>{if(!p.new||!roomId||p.new.room_id!==roomId)return;const fresh=!displayedMessageIds.has(String(p.new.id));renderMessage(p.new);if(fresh&&p.new.sender_id!==user.id&&!roomEnded)playIncomingSound()}).subscribe()}
 function partnerLeft(){if(roomEnded)return;roomEnded=true;clearTimers();removeSubscriptions();$("endedPanel").classList.remove("hidden");$("chatActions").classList.add("hidden");$("sendArea").classList.add("hidden");$("menu").style.display="none"}
-async function checkRoomStatus(){if(!roomId||roomEnded)return;try{const {data,error}=await db.rpc("get_current_room");if(error)throw error;if(!data||data.status!=="matched"||data.room_id!==roomId)partnerLeft()}catch(e){console.warn(e)}}
-function subscribeRoom(){roomChannel=db.channel("room-"+roomId).on("postgres_changes",{event:"UPDATE",schema:"public",table:"rooms",filter:"id=eq."+roomId},p=>{if(p.new.status==="closed")partnerLeft()}).subscribe();roomStatusTimer=setInterval(checkRoomStatus,3000)}
-async function openRoom(){resetChat();await getPartner();showChat();void recordStatistic("matched");await loadMessages();subscribeMessages();subscribeRoom()}
+async function checkRoomStatus() {
+  const id = roomId;
+  if (!id || roomEnded) return;
+  try {
+    const {data, error} = await db.rpc('get_current_room');
+    if (error) throw error;
+    if (roomId !== id || chatMode !== 'random') return;
+    if (data?.status !== 'matched' || data.room_id !== id) partnerLeft();
+  } catch (error) { console.warn(error); }
+}
+function subscribeRoom(){const id=roomId;roomChannel=db.channel("room-"+id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"rooms",filter:"id=eq."+id},p=>{if(roomId===id&&chatMode==="random"&&p.new.status==="closed")partnerLeft()}).subscribe();roomStatusTimer=setInterval(checkRoomStatus,3000)}
+async function openRoom(){resetChat();await getPartner();showChat();void recordStatistic("matched");subscribeMessages();subscribeRoom();await loadMessages(roomId)}
 async function restoreRoom(){const {data,error}=await db.rpc("get_current_room");if(error)throw error;if(data&&data.status==="matched")await openRoom();else showSetup()}
 async function findMatch(run){if(!searching||run!==matchRunId)return;try{const {data,error}=await db.rpc("find_match");if(error)throw error;if(run!==matchRunId||!searching)return;if(data.status==="matched"){searching=false;queueMayExist=false;clearTimers();await openRoom();playMatchedSound();return}if(data.status==="waiting"){pollTimer=setTimeout(()=>findMatch(run),3000);return}throw new Error("配對狀態："+data.status)}catch(e){if(run!==matchRunId)return;searching=false;clearTimers();alert("配對發生問題："+e.message);showSetup()}}
 async function beginMatching(fromSetup){setModeUI();if(chatMode==="password")return beginPasswordMatching();if(searching)return;if(fromSetup){try{await saveProfile()}catch(e){alert(e.message);return}}resetChat();searching=true;queueMayExist=true;const run=++matchRunId;showWaiting();void recordStatistic("start");findMatch(run)}
@@ -151,10 +186,107 @@ $('passwordCode').addEventListener('input',setModeUI);
 async function beginPasswordMatching(){if(searching||pwBusy)return;const nickname=$("nickname").value.trim(),password=$("passwordCode").value;if(!nickname){alert("請輸入暱稱");return}if(password.length<1||password.length>80){alert("約定密碼需 1～80 字元");return}pwBusy=true;try{const {data,error}=await db.rpc("ac_pw_match",{p_password:password,p_nickname:nickname});if(error)throw error;searching=true;showWaiting();if(data.status==="matched"){searching=false;await openPasswordRoom(data);playMatchedSound()}else startPasswordWaiting()}catch(e){alert("密碼配對失敗："+e.message);showSetup()}finally{pwBusy=false}}
 function startPasswordWaiting(){if(pwPollTimer)clearInterval(pwPollTimer);pwPollTimer=setInterval(async()=>{if(!searching||chatMode!=="password")return;try{const {data,error}=await db.rpc("ac_pw_wait");if(error)throw error;if(data.status==="matched"){searching=false;clearTimers();await openPasswordRoom(data);playMatchedSound()}else if(data.status==="idle"){searching=false;clearTimers();showSetup()}}catch(e){console.warn("密碼配對查詢失敗",e)}},3000)}
 async function stopPasswordMatching(){searching=false;clearTimers();try{const {data,error}=await db.rpc("ac_pw_cancel");if(error)throw error;if(data.status==="matched"){await openPasswordRoom(data);return}showSetup()}catch(e){alert("取消密碼配對失敗："+e.message);showWaiting()}}
-async function openPasswordRoom(data){resetChat();roomId=data.room_id;partnerId=data.partner_id;roomEnded=false;$("partnerName").textContent=data.nickname||"匿名使用者";$("partnerInfo").textContent="約定密碼聊天室";$("menuButton").classList.add("hidden");$("messageInput").value="";showChat();void recordStatistic("matched");await pollPasswordRoom();pwPollTimer=setInterval(pollPasswordRoom,2000)}
-async function pollPasswordRoom(){if(!roomId||chatMode!=="password")return;try{const {data,error}=await db.rpc("ac_pw_messages",{p_room_id:roomId,p_after_id:pwLastId});if(error)throw error;for(const m of data.messages||[]){const fresh=!displayedMessageIds.has(String(m.id));renderMessage(m);pwLastId=Math.max(pwLastId,Number(m.id));if(fresh&&m.sender_id!==user.id&&!roomEnded)playIncomingSound()}if(data.status==="closed"&&!roomEnded)partnerLeft()}catch(e){console.warn("密碼聊天室同步失敗",e)}}
+async function openPasswordRoom(data){resetChat();roomId=data.room_id;partnerId=data.partner_id;roomEnded=false;$("partnerName").textContent=data.nickname||"匿名使用者";$("partnerInfo").textContent="約定密碼聊天室";$("menuButton").classList.add("hidden");$("messageInput").value="";showChat();void recordStatistic("matched");await pollPasswordRoom();if(roomId===data.room_id&&!roomEnded)pwPollTimer=setInterval(pollPasswordRoom,2000)}
+async function pollPasswordRoom() {
+  const id = roomId;
+  if (!id || chatMode !== 'password' || roomEnded) return;
+  try {
+    let cursor = pwLastId;
+    while (roomId === id && chatMode === 'password') {
+      const {data, error} = await db.rpc('ac_pw_messages', {p_room_id:id, p_after_id:cursor});
+      if (error) throw error;
+      if (roomId !== id || chatMode !== 'password') return;
+      for (const m of data.messages || []) {
+        const fresh = !displayedMessageIds.has(String(m.id));
+        renderMessage(m);
+        pwLastId = Math.max(pwLastId, Number(m.id));
+        if (fresh && m.sender_id !== user.id && !roomEnded) playIncomingSound();
+      }
+      if (data.status !== 'closed') return;
+      partnerLeft();
+      // A closed room can still have a final page of unread messages.
+      if (!data.messages?.length || pwLastId <= cursor) return;
+      cursor = pwLastId;
+    }
+  } catch (error) { console.warn('密碼聊天室同步失敗', error); }
+}
 async function sendPasswordMessage(){if(roomEnded||!roomId||pwBusy)return;const content=$("messageInput").value.trim();if(!content)return;pwBusy=true;$("sendButton").disabled=true;try{const {error}=await db.rpc("ac_pw_send",{p_room_id:roomId,p_content:content});if(error)throw error;$("messageInput").value="";await pollPasswordRoom()}catch(e){alert("傳送失敗："+e.message)}finally{pwBusy=false;$("sendButton").disabled=false}}
 async function leavePasswordRoom(){if(!roomEnded&&roomId){const {error}=await db.rpc("ac_pw_leave",{p_room_id:roomId});if(error){alert("離開失敗："+error.message);return}}resetChat();$("menuButton").classList.remove("hidden");showSetup()}
 $("startButton").onclick=()=>beginMatching(true);$("cancelButton").onclick=stopMatching;$("sendButton").onclick=sendMessage;$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMessage()}});$("leaveButton").onclick=leaveRoom;$("endedLeaveButton").onclick=leaveRoom;$("menuButton").onclick=()=>{$("menu").style.display=$("menu").style.display==="block"?"none":"block"};$("blockButton").onclick=blockPartner;$("reportButton").onclick=reportPartner;
 initialize();
+</script>
+<script>
+(() => {
+  const dialog = document.getElementById('muyuDialog');
+  const entry = document.getElementById('openMuyu');
+  let frame;
+  let returning = false;
+  let entryRoom, since;
+
+  function openMuyu() {
+    if (dialog.open) return;
+    entryRoom = roomId;
+    since = $('messages').lastElementChild?.dataset.createdAt;
+    dialog.showModal();
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.title = '冷靜點，敲個木魚吧。';
+      frame.src = './muyu.html';
+      dialog.append(frame);
+    } else frame.contentWindow.postMessage('muyu:opened', location.origin === 'null' ? '*' : location.origin);
+    frame.focus();
+  }
+
+  // Keep realtime active. Fill any gaps left by a temporary disconnect,
+  // preserving messages that arrive while the snapshot is in flight.
+  async function catchUpRandomRoom(id, fromTime) {
+    try {
+      const pageSize = 200;
+      for (let offset = 0; ; offset += pageSize) {
+        let query = db.from('messages').select('id,sender_id,content,created_at').eq('room_id', id);
+        if (fromTime) query = query.gte('created_at', fromTime);
+        const {data, error} = await query.order('created_at').order('id').range(offset, offset + pageSize - 1);
+        if (error) throw error;
+        if (roomId !== id || chatMode !== 'random') return;
+        (data || []).forEach(renderMessage);
+        if (!data || data.length < pageSize) return;
+      }
+    } catch (error) { console.warn('返回聊天時同步訊息失敗', error); }
+  }
+
+  function closeMuyu() {
+    if (!dialog.open) return;
+    dialog.close();
+    entry.focus({preventScroll:true});
+    frame.contentWindow.postMessage('muyu:closed', location.origin === 'null' ? '*' : location.origin);
+    if (typeof roomId !== 'undefined' && roomId && chatMode === 'random') {
+      void catchUpRandomRoom(roomId, roomId === entryRoom ? since : null);
+      if (!roomEnded) void checkRoomStatus();
+    } else if (roomId && chatMode === 'password') void pollPasswordRoom();
+  }
+
+  function returnToChat() {
+    if (returning || !dialog.open) return;
+    if (history.state?.muyuOpen) {
+      returning = true;
+      history.back();
+    } else closeMuyu();
+  }
+
+  entry.addEventListener('click', () => {
+    if (!history.state?.muyuOpen) history.pushState({muyuOpen:true}, '');
+    openMuyu();
+  });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); returnToChat(); });
+  window.addEventListener('message', event => {
+    if (event.source === frame?.contentWindow && event.origin === location.origin &&
+        event.data === 'muyu:return') returnToChat();
+  });
+  window.addEventListener('popstate', () => {
+    returning = false;
+    if (history.state?.muyuOpen) openMuyu();
+    else closeMuyu();
+  });
+  if (history.state?.muyuOpen) openMuyu();
+})();
 </script></body></html>
