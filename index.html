@@ -67,6 +67,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 footer{text-align:center;color:#a39caf;padding:12px 22px 35px;font-size:12px;line-height:1.8}
 @media(max-width:620px){header{padding:9px 18px 0}.shell{margin:0 auto 16px;padding:0}.panel{margin:-4px 12px 0;padding:22px 17px 25px}.options{gap:7px}.options button{min-height:72px;font-size:14px}#chatPage{margin:0 12px;padding:18px 14px}.messages{height:55vh;min-height:280px}.chathead h2{font-size:19px}.sendrow button{padding:0 14px}}
 .muyu-entry{margin-right:auto;min-height:36px;padding:4px 10px;border:1px solid #e6ddf2;border-radius:12px;background:#fff;color:#695588;font:inherit;font-size:14px;cursor:pointer}
+/* 功德木魚：首頁與約定密碼對齊；聊天中仍保留入口 */
+.muyu-home-button{width:100%;min-height:54px;border:1px solid #dcd7e7;border-radius:13px;background:linear-gradient(115deg,#faf8ff,#f0eafa);color:#6546a4;font:inherit;font-size:17px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 9px rgba(94,68,147,.07)}
+.muyu-home-button:hover{background:#ece5fa;border-color:#bca7e2}
+.muyu-home-button:focus-visible{outline:3px solid #a78bdb;outline-offset:2px}
+.muyu-home-button svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#homeMuyuRow{margin-top:18px}
+/* 首頁使用較大的功德木魚入口；配對中和聊天室使用原本頂部入口 */
+body:has(#settingsPanel:not(.hidden)) #openMuyu{visibility:hidden}
 #muyuDialog{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#f7f5fc}
 #muyuDialog iframe{display:block;width:100%;height:100%;border:0}
 html:has(#muyuDialog[open]){overflow:hidden}
@@ -80,6 +88,7 @@ html:has(#muyuDialog[open]){overflow:hidden}
 <div id="randomSettings"><div class="formrow"><div class="fieldlabel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="15" r="5"/><path d="M13 11 21 3m-6 0h6v6"/></svg>你的性別</div><div class="options" id="gender"><button type="button" data-value="male"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="15" r="5"/><path d="M13 11 21 3m-6 0h6v6"/></svg>男生</button><button type="button" data-value="female"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v8m-4-4h8"/></svg>女生</button><button type="button" data-value="other"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>其他</button></div></div>
 <div class="formrow"><div class="fieldlabel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/></svg>想認識的對象</div><div class="options" id="seeking"><button type="button" data-value="male"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="15" r="5"/><path d="M13 11 21 3m-6 0h6v6"/></svg>男生</button><button type="button" data-value="female"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v8m-4-4h8"/></svg>女生</button><button type="button" data-value="any" class="active"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C9 7 6 7 4 9a4 4 0 0 0 0 6c2 2 5 2 8-3 3 5 6 5 8 3a4 4 0 0 0 0-6c-2-2-5-2-8 3Z"/></svg>不限</button></div></div></div>
 <div id="passwordSettings" class="formrow pwrow"><label class="fieldlabel" for="passwordCode"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>約定密碼 <span style="font-weight:400;color:#999;font-size:12px">選填</span></label><div><input id="passwordCode" type="text" name="chat_room_code" minlength="1" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="與朋友約定的配對密碼"><p class="pwhelp">留空為一般隨機配對；輸入相同密碼可與朋友配對。</p></div></div>
+<div id="homeMuyuRow" class="formrow"><div class="fieldlabel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-5 3.5-8 8-8s8 3 8 8-3.5 7-8 7-8-2-8-7Z"/><path d="M12 5V2M18 7l3-3"/></svg>功德木魚</div><div><button type="button" class="muyu-home-button" id="openMuyuHome" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-5 3.5-8 8-8s8 3 8 8-3.5 7-8 7-8-2-8-7Z"/><path d="M5 15c4 3 10 3 14 0M16 5l5-3"/></svg>冷靜點 敲個木魚吧</button></div></div>
 <button class="primary full" id="startButton" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4L22 2ZM11 13l11-11"/></svg><span>正在連線…</span></button>
 </div><div id="waitingPanel" class="panel hidden"><div class="heading"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M17 4a3.2 3.2 0 0 1 0 6.4M17 14c2.5 0 4 2 4.5 5"/></svg><h2>正在尋找聊天對象</h2></div><div class="status"><div class="spinner"></div><span id="waitingText">正在為你尋找合適的聊天對象，請稍候…</span></div><div class="actions"><button class="danger" id="cancelButton">取消配對</button></div></div></section>
 <section id="chatPage" class="hidden"><div class="chathead"><div><h2 id="partnerName">匿名聊天室</h2><div class="muted" id="partnerInfo">已配對</div></div><div style="display:flex;align-items:center;gap:8px"><button id="soundToggle" class="soundToggle" type="button" aria-pressed="true">🔔 音效開</button><div class="menuWrap"><button class="menuButton" id="menuButton" aria-label="更多選項">！</button><div class="menu" id="menu"><button id="reportButton">檢舉</button><button id="blockButton">封鎖</button></div></div></div></div>
@@ -219,6 +228,7 @@ initialize();
 (() => {
   const dialog = document.getElementById('muyuDialog');
   const entry = document.getElementById('openMuyu');
+  const homeEntry = document.getElementById('openMuyuHome');
   let frame;
   let returning = false;
   let entryRoom, since;
@@ -257,7 +267,7 @@ initialize();
   function closeMuyu() {
     if (!dialog.open) return;
     dialog.close();
-    entry.focus({preventScroll:true});
+    (document.getElementById('chatPage').classList.contains('hidden') && !document.getElementById('settingsPanel').classList.contains('hidden') ? homeEntry : entry).focus({preventScroll:true});
     frame.contentWindow.postMessage('muyu:closed', location.origin === 'null' ? '*' : location.origin);
     if (typeof roomId !== 'undefined' && roomId && chatMode === 'random') {
       void catchUpRandomRoom(roomId, roomId === entryRoom ? since : null);
@@ -273,10 +283,10 @@ initialize();
     } else closeMuyu();
   }
 
-  entry.addEventListener('click', () => {
+  [entry, homeEntry].forEach(button => button.addEventListener('click', () => {
     if (!history.state?.muyuOpen) history.pushState({muyuOpen:true}, '');
     openMuyu();
-  });
+  }));
   dialog.addEventListener('cancel', event => { event.preventDefault(); returnToChat(); });
   window.addEventListener('message', event => {
     if (event.source === frame?.contentWindow && event.origin === location.origin &&
